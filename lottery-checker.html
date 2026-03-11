@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Draw | Lottery Checker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="brand" href="lottery-checker.html" aria-current="page">
+          <img class="brand-logo" src="assets/logo.svg" alt="The Draw logo" />
+          <span class="brand-name">The Draw*</span>
+        </a>
+        <div class="top-nav-links">
+          <a class="top-nav-link active" href="lottery-checker.html" aria-current="page">Lottery Checker</a>
+          <a class="top-nav-link" href="jackpot-simulator.html">Jackpot Simulator</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker">Lottery History Checker</p>
+        <h1>The Draw*</h1>
+        <p class="subtitle">
+          Pick numbers like a ticket slip and check how close they came to real drawings.
+        </p>
+      </header>
+
+      <section class="ticket" aria-label="Lottery selector">
+        <div class="game-toggle" role="tablist" aria-label="Choose game">
+          <button class="toggle-btn active" data-game="powerball" role="tab" aria-selected="true">
+            Powerball
+          </button>
+          <button class="toggle-btn" data-game="megamillions" role="tab" aria-selected="false">
+            Mega Millions
+          </button>
+        </div>
+
+        <div class="picker-wrapper">
+          <div class="picker-card">
+            <div class="picker-header">
+              <h2 id="mainLabel">Pick 5 numbers (1-69)</h2>
+              <span id="mainCount" class="count-pill">0 / 5 selected</span>
+            </div>
+            <div id="mainGrid" class="number-grid" aria-live="polite"></div>
+          </div>
+
+          <div class="picker-card special-card">
+            <div class="picker-header">
+              <h2 id="specialLabel">Pick 1 Powerball (1-26)</h2>
+              <span id="specialCount" class="count-pill">0 / 1 selected</span>
+            </div>
+            <div id="specialGrid" class="number-grid special-grid" aria-live="polite"></div>
+          </div>
+        </div>
+
+        <div class="action-row">
+          <button id="checkBtn" class="check-btn">Check Results</button>
+          <button id="clearBtn" class="clear-btn" type="button">Clear Ticket</button>
+        </div>
+
+        <p id="message" class="message" role="alert"></p>
+      </section>
+
+      <details id="results" class="results collapsible" open>
+        <summary class="panel-summary">Results</summary>
+        <div class="panel-content results-layout" aria-live="polite">
+          <section class="result-block">
+            <h3 class="result-block-title">Ticket Match</h3>
+            <div class="result-ticket-row">
+              <p class="result-line"><strong>Your numbers:</strong></p>
+              <div id="userNumbers" class="result-balls"></div>
+            </div>
+            <div class="result-ticket-row">
+              <p class="result-line"><strong>Best draw numbers:</strong></p>
+              <div id="drawNumbers" class="result-balls"></div>
+            </div>
+            <p id="exactMessage" class="exact-message"></p>
+          </section>
+
+          <section class="result-block">
+            <h3 class="result-block-title">Draw Details</h3>
+            <p class="result-line"><strong>Best historical match:</strong> <span id="bestMatch"></span></p>
+            <p class="result-line"><strong>Total matched:</strong> <span id="totalMatches"></span></p>
+            <p class="result-line"><strong>Draw date:</strong> <span id="drawDate"></span></p>
+            <p class="result-line"><strong>Jackpot:</strong> <span id="jackpot"></span></p>
+            <p class="result-line"><strong>Live draw details:</strong> <span id="liveDetails"></span></p>
+            <p class="result-line">
+              <strong>Verify draw:</strong>
+              <a id="verifyLink" class="verify-link" target="_blank" rel="noopener noreferrer"></a>
+            </p>
+          </section>
+
+          <section class="result-block analytics">
+            <h3 class="result-block-title">Bonus Analytics</h3>
+            <p><strong>Times 3 main numbers matched:</strong> <span id="threeMatches">0</span></p>
+            <p><strong>Times 4 main numbers matched:</strong> <span id="fourMatches">0</span></p>
+            <p><strong>Closest match ever:</strong> <span id="closestMatch"></span></p>
+            <p class="source-note">Data source: <span id="dataSource">Not loaded</span></p>
+          </section>
+        </div>
+      </details>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

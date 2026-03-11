@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Draw | Jackpot Simulator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/logo.svg" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <nav class="top-nav" aria-label="Primary navigation">
+        <a class="brand" href="lottery-checker.html">
+          <img class="brand-logo" src="assets/logo.svg" alt="The Draw logo" />
+          <span class="brand-name">The Draw*</span>
+        </a>
+        <div class="top-nav-links">
+          <a class="top-nav-link" href="lottery-checker.html">Lottery Checker</a>
+          <a class="top-nav-link active" href="jackpot-simulator.html" aria-current="page">Jackpot Simulator</a>
+        </div>
+      </nav>
+
+      <header class="hero">
+        <p class="kicker">Lottery Difficulty Tool</p>
+        <h1>Jackpot Simulator</h1>
+        <p class="subtitle">
+          Watch how many random tickets it can take to match the most recent official draw.
+        </p>
+      </header>
+
+      <section class="ticket" aria-label="Simulator controls">
+        <div class="game-toggle" role="tablist" aria-label="Choose game">
+          <button class="toggle-btn active" data-game="powerball" role="tab" aria-selected="true">
+            Powerball
+          </button>
+          <button class="toggle-btn" data-game="megamillions" role="tab" aria-selected="false">
+            Mega Millions
+          </button>
+        </div>
+
+        <details class="simulator collapsible" open>
+          <summary class="panel-summary">Jackpot Difficulty Simulator</summary>
+          <div class="panel-content sim-content" aria-live="polite">
+            <p class="sim-note">
+              Continuously generates random tickets until it matches the most recent official draw numbers.
+            </p>
+            <div class="sim-actions">
+              <button id="simulateBtn" class="check-btn" type="button">Run Until Jackpot</button>
+              <button id="stopSimBtn" class="clear-btn" type="button">Stop</button>
+            </div>
+            <div class="sim-layout">
+              <section class="sim-block">
+                <h3 class="sim-block-title">Target Draw</h3>
+                <p class="sim-line"><strong>Jackpot odds:</strong> <span id="simOdds">-</span></p>
+                <p class="sim-line"><strong>Target draw:</strong> <span id="simTargetDraw">-</span></p>
+                <p class="sim-line"><strong>Target numbers:</strong></p>
+                <div id="simTargetNumbers" class="result-balls sim-balls"></div>
+              </section>
+
+              <section class="sim-block">
+                <h3 class="sim-block-title">Live Simulation</h3>
+                <p class="sim-line"><strong>Attempts made:</strong> <span id="simAttempts">0</span></p>
+                <p class="sim-line"><strong>Current random pick:</strong></p>
+                <div id="simCurrentPick" class="result-balls sim-balls"></div>
+              </section>
+
+              <section class="sim-block">
+                <h3 class="sim-block-title">Best So Far</h3>
+                <p class="sim-line"><strong>Closest match:</strong> <span id="simClosestSummary"></span></p>
+                <div id="simClosestBalls" class="result-balls sim-balls"></div>
+                <p class="sim-line">
+                  <strong>Verify simulated hit:</strong>
+                  <a id="simVerifyLink" class="verify-link" target="_blank" rel="noopener noreferrer"></a>
+                </p>
+              </section>
+            </div>
+            <p id="simMessage" class="sim-message"></p>
+          </div>
+        </details>
+      </section>
+    </main>
+
+    <script src="simulator.js"></script>
+  </body>
+</html>
